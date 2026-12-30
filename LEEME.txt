@@ -1,0 +1,43 @@
+POLVO Y CENIZA - versión para celular
+=====================================
+
+Carpetas
+  www/       El juego completo. Funciona sin internet.
+  android/   Proyecto de Android Studio listo para crear el APK.
+
+OPCIÓN 1: Android Studio (recomendada)
+  1. Instala Android Studio en tu computadora.
+  2. Descomprime este ZIP.
+  3. En Android Studio: Open, y elige la carpeta "android".
+  4. Espera a que termine de sincronizar (la primera vez descarga cosas, necesita internet).
+     Si te ofrece crear o reparar el "Gradle wrapper", acepta.
+  5. Menú Build > Build App Bundle(s) / APK(s) > Build APK(s).
+     (En versiones nuevas: Build > Generate App Bundles or APKs > Generate APKs.)
+  6. El APK queda en: android/app/build/outputs/apk/debug/app-debug.apk
+  7. Pásalo a tu celular e instálalo (hay que permitir "apps de origen desconocido").
+
+OPCIÓN 2: un convertidor de HTML a APK
+  Usa el contenido de la carpeta "www" y pon index.html como página inicial.
+  Activa: JavaScript, almacenamiento local (DOM storage) y orientación horizontal.
+
+Para publicar en Google Play necesitas un APK/AAB firmado con tu propia clave
+(Build > Generate Signed App Bundle or APK) y cambiar el applicationId en
+android/app/build.gradle por uno tuyo.
+
+Si cambias algo en www/, copia esos archivos también a
+android/app/src/main/assets/www/
+
+Si va lento: Configuración > baja Resolución, Sombras y Pasto.
+
+Este proyecto de Android no se ha compilado todavía. Si Android Studio marca
+un error, copia el mensaje completo y lo corregimos.
+
+El juego usa three.js (licencia MIT, ver LICENCIA-three.js.txt) y las fuentes
+Rye y Alegreya Sans (SIL Open Font License).
+
+OPCIÓN 3: GitHub (no instalas nada)
+  1. Crea un repositorio en github.com y sube el contenido de esta carpeta.
+  2. Comprueba que exista el archivo .github/workflows/apk.yml
+     (si no subió: Add file > Create new file, escribe esa ruta y pega su contenido).
+  3. Entra a la pestaña Actions > Crear APK > Run workflow.
+  4. Al terminar en verde, abre esa ejecución y descarga PolvoYCeniza-apk.
